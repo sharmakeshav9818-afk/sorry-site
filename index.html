@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For Riya ❤️</title>
+
+<style>
+body {
+    margin: 0;
+    height: 100vh;
+    background: linear-gradient(135deg, #ff758c, #ff7eb3);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Poppins', sans-serif;
+    overflow: hidden;
+}
+
+/* intro */
+#intro {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    background: black;
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 22px;
+    z-index: 999;
+}
+
+/* main card */
+.container {
+    background: rgba(255,255,255,0.2);
+    backdrop-filter: blur(15px);
+    border-radius: 20px;
+    padding: 30px;
+    text-align: center;
+    width: 90%;
+    max-width: 650px;
+    color: white;
+    box-shadow: 0 0 60px rgba(0,0,0,0.3);
+    animation: fadeIn 2s ease;
+}
+
+h1 { font-size: 34px; }
+
+/* photo */
+.photo {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin: 10px 0;
+    border: 3px solid white;
+    box-shadow: 0 0 20px rgba(255,255,255,0.6);
+    animation: glow 2s infinite alternate, zoom 6s infinite;
+}
+
+.photo-line {
+    font-size: 14px;
+    margin-bottom: 10px;
+    opacity: 0.9;
+}
+
+/* text */
+#text {
+    font-size: 16px;
+    min-height: 130px;
+    line-height: 1.6;
+}
+
+/* buttons */
+button {
+    margin-top: 10px;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 25px;
+    background: white;
+    color: #ff4d6d;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover { transform: scale(1.1); }
+
+/* popup */
+.popup {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.75);
+    top: 0;
+    left: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    visibility: hidden;
+}
+
+.popup-content {
+    background: white;
+    padding: 25px;
+    border-radius: 20px;
+    text-align: center;
+    animation: zoom 0.4s ease;
+}
+
+/* hearts */
+.heart {
+    position: absolute;
+    color: white;
+    animation: float 6s linear infinite;
+}
+
+@keyframes float {
+    0% {transform: translateY(100vh);}
+    100% {transform: translateY(-10vh);}
+}
+
+@keyframes fadeIn {
+    from {opacity: 0;}
+    to {opacity: 1;}
+}
+
+@keyframes zoom {
+    from {transform: scale(0.5);}
+    to {transform: scale(1);}
+}
+
+@keyframes glow {
+    from {box-shadow: 0 0 10px rgba(255,255,255,0.5);}
+    to {box-shadow: 0 0 25px rgba(255,255,255,1);}
+}
+</style>
+</head>
+
+<body>
+
+<!-- intro -->
+<div id="intro">For someone special...</div>
+
+<div class="container">
+    <h1>I'm Sorry Riya 💔</h1>
+
+    <img src="herphoto.jpg" class="photo">
+    <p class="photo-line">This smile… I didn’t value it enough when I had it.</p>
+
+    <p id="text"></p>
+
+    <button onclick="showMore()">Read What I Feel 💌</button><br>
+    <button onclick="finalMessage()">One Last Thing ❤️</button>
+
+    <br><br>
+    <h3>Will you give me one more chance? 💭</h3>
+    <button onclick="yesClick()">Yes ❤️</button>
+    <button id="noBtn" onclick="noClick()">No 😢</button>
+
+    <p id="response"></p>
+</div>
+
+<div id="popup" class="popup">
+    <div class="popup-content">
+        🧸
+        <p>I didn’t lose you in a moment… I lost you slowly by not understanding you 💔</p>
+        <button onclick="closePopup()">I understand...</button>
+    </div>
+</div>
+
+<script>
+let message = "I know I’ve said 'last chance' before...\n\nBut this time, I truly understood everything.\n\nI realized where I was wrong.\n\nAnd it hurts knowing I hurt you.";
+
+let i = 0;
+function typeEffect() {
+    if (i < message.length) {
+        document.getElementById("text").innerHTML += message.charAt(i);
+        i++;
+        setTimeout(typeEffect, 40);
+    }
+}
+typeEffect();
+
+function showMore() {
+    document.getElementById("text").innerHTML =
+    "I miss the little things...\n\nThe way you talked, the way you cared.\n\nI still remember that moment when we laughed for no reason…\n\nThat memory still stays with me.\n\nI took everything for granted.\n\nAnd now I understand your silence more than your words.\n\nI don’t want another chance to repeat mistakes… I want one chance to do it right.";
+}
+
+function finalMessage() {
+    document.getElementById("text").innerHTML =
+    "I’m not forcing anything.\n\nIf you choose not to come back, I’ll respect it.\n\nBut just know this —\n\nYou were never just someone to me.\n\nYou were everything ❤️";
+}
+
+/* popup */
+function closePopup() {
+    document.getElementById("popup").style.visibility = "hidden";
+}
+
+setTimeout(() => {
+    document.getElementById("popup").style.visibility = "visible";
+}, 5000);
+
+/* intro remove */
+setTimeout(() => {
+    document.getElementById("intro").style.display = "none";
+}, 2500);
+
+/* emotional popup */
+setTimeout(() => {
+    alert("I really made this from my heart...");
+}, 8000);
+
+/* hearts */
+setInterval(() => {
+    let heart = document.createElement("div");
+    heart.innerHTML = "❤️";
+    heart.classList.add("heart");
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = Math.random() * 20 + 10 + "px";
+    document.body.appendChild(heart);
+
+    setTimeout(() => heart.remove(), 6000);
+}, 300);
+
+/* YES */
+function yesClick() {
+    document.getElementById("response").innerHTML =
+    "I promise… I won’t waste this chance ❤️";
+
+    for (let i = 0; i < 20; i++) {
+        let heart = document.createElement("div");
+        heart.innerHTML = "💖";
+        heart.style.position = "absolute";
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.top = Math.random() * 100 + "vh";
+        heart.style.fontSize = "20px";
+        document.body.appendChild(heart);
+
+        setTimeout(() => heart.remove(), 2000);
+    }
+}
+
+/* NO */
+function noClick() {
+    let btn = document.getElementById("noBtn");
+
+    document.getElementById("response").innerHTML =
+    "Even this button doesn’t want to lose you 😭";
+
+    btn.style.position = "absolute";
+    btn.style.left = Math.random() * 90 + "%";
+    btn.style.top = Math.random() * 90 + "%";
+}
+</script>
+
+</body>
+</html>
